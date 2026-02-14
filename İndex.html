@@ -1,0 +1,27 @@
+// BOOMER GİZLİ GÖZ SİSTEMİ
+function hileDenetle(oyuncuHareketleri) {
+    let hileTespitEdildi = false;
+
+    // Örnek: Eğer oyuncu imkansız bir hızla dönüyorsa
+    if (oyuncuHareketleri.donusHizi > 999) {
+        hileTespitEdildi = true;
+    }
+
+    if (hileTespitEdildi) {
+        oyunuKapatVeBanla();
+    }
+}
+
+function oyunuKapatVeBanla() {
+    // Ekranı tamamen temizle
+    document.body.innerHTML = `
+        <div style="background: black; color: red; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Arial Black', sans-serif; text-align: center; padding: 20px;">
+            <h1 style="font-size: 50px;">🚫 ERİŞİM ENGELLENDİ</h1>
+            <p style="font-size: 24px; color: white;">Maalesef hileler yapıyorsunuz, oyundan banlandınız.</p>
+            <p style="font-size: 30px; margin-top: 20px;">Süre: 13 GÜN</p>
+            <div style="margin-top: 30px; color: gray; font-size: 14px;">BOOMER VANGUARD LOG #8392</div>
+        </div>
+    `;
+    // Oyuncunun tekrar girmesini engellemek için tarayıcıya "ban" damgası vurur
+    localStorage.setItem('ban_durumu', 'true');
+}
